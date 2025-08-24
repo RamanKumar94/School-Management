@@ -1,0 +1,25 @@
+<% layout("layouts/boilerplate") %>
+<body>
+    <h2>Enter your coordinate</h2>
+    <form method="POST" action="/schools/list">
+        <label for="latitude">Latitude</label>
+        <input type="text" placeholder="Enter latitude" name="school[latitude]" id="latitude" required>
+        <br> <br>
+
+        <label for="longitude">longitude</label>
+        <input type="text" placeholder="Enter longitude" name="school[longitude]" id="longitude" required>
+        <br> <br>
+
+        <button>Submit</button>
+    </form>
+    <hr>
+    <br>
+    <h2>List of Schools</h2>
+    <% for(school of schools) { %>
+        <ul>
+            <a href="/schools/<%= school.id %>">
+                <li><%= school.name %></li>
+            </a>
+        </ul>
+    <% } %>
+</body>

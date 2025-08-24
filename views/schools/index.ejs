@@ -1,0 +1,12 @@
+<% layout("layouts/boilerplate") %>
+<body>
+    <% for(school of allSchools) { %>
+        <ul>
+            <a href="/schools/<%= school.id %>">
+                <li><%= school.name %></li>
+            </a>
+        </ul>
+    <% } %>
+
+
+</body>
